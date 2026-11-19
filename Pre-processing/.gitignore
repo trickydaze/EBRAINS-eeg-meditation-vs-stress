@@ -1,0 +1,6 @@
+*.bdf
+*_eeg.fif
+*_epo.fif
+tmp/
+.ipynb_checkpoints/
+*.log

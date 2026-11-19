@@ -1,0 +1,90 @@
+{
+  "subject": "sub-001",
+  "dataset": "ds003969 v1.0.0",
+  "mne_version": "1.6.1",
+  "params": {
+    "sfreq_mid": 512.0,
+    "sfreq": 256.0,
+    "l_freq": 0.5,
+    "h_freq": 100.0,
+    "notch": [
+      50.0,
+      100.0,
+      150.0,
+      200.0
+    ],
+    "ica_l_freq": 1.0,
+    "edge_s": 5.0,
+    "marker_pad_s": 2.0,
+    "muscle_z": 5.0,
+    "muscle_band": [
+      110.0,
+      140.0
+    ],
+    "badch_z": 3.5,
+    "badch_min_corr": 0.4,
+    "flat_uV": 0.5,
+    "max_bad_frac": 0.1,
+    "ica_n": 30,
+    "ica_method": "infomax",
+    "ica_seed": 97,
+    "ica_train_ptp_uV": 500.0,
+    "eog_z": 3.0,
+    "eog_lf_ratio": 1.0,
+    "muscle_ica_thr": 0.5,
+    "ica_max_exclude": 12,
+    "epoch_len": 2.0,
+    "ptp_min_uV": 75.0,
+    "ptp_max_uV": 150.0,
+    "ptp_mad_k": 4.0,
+    "flat_epoch_uV": 1.0
+  },
+  "bad_channels": [
+    "Fp1"
+  ],
+  "ica_n_components": 30,
+  "ica_excluded": [
+    5,
+    8,
+    11,
+    15,
+    16,
+    18,
+    26
+  ],
+  "ica_labels": {
+    "5": [
+      "eog(HEOG)"
+    ],
+    "8": [
+      "eog(Fp)"
+    ],
+    "11": [
+      "muscle"
+    ],
+    "15": [
+      "muscle"
+    ],
+    "16": [
+      "muscle"
+    ],
+    "18": [
+      "muscle"
+    ],
+    "26": [
+      "muscle"
+    ]
+  },
+  "ptp_threshold_uV": 113.6,
+  "epochs_per_condition": {
+    "breath": 281,
+    "think1": 272,
+    "think2": 271,
+    "tradition": 279
+  },
+  "epochs_per_state": {
+    "meditation": 560,
+    "thinking": 543
+  },
+  "n_epochs_total": 1103
+}
