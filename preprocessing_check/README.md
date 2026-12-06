@@ -16,6 +16,7 @@ to see how much the planned biomarkers depend on it. It does **not** replace the
 | `compare_nauman.py` | Compares the reproduction with the QC tables and ICA committed in `Pre-processing/results/sub-001` |
 | `check_aux_channels.py` | Where were EXG1–EXG8 placed? Peripheral physiology (ECG on EXG7, GSR, respiration) per run |
 | `biomarkers.py` | Epochs per condition, PSD per condition, FMθ / posterior α / (high) β, sensitivity to the variant |
+| `ebrains_interop.py` | Feasibility test of Neo → Elephant, FRITES `conn_spec` and FRITES `WfMi` on the cleaned epochs (separate environment: `requirements-analysis.txt`) |
 | `results/` | Small TSV/JSON/MD outputs (versioned) |
 | `figures/` | PNG figures (versioned) |
 
