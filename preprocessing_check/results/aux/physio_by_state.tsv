@@ -1,0 +1,7 @@
+subject	state	ecg_hr_bpm	ecg_rmssd_ms	ecg_beats_detected	ecg_detect_ratio	GSR1_mean_nS	GSR1_slope_nS_per_min	GSR1_scr_per_min	GSR2_mean_nS	GSR2_slope_nS_per_min	resp_rate_bpm	resp_power_ratio	plet_sd_uV	temp_C	Erg1_sd	Erg2_sd
+sub-001	meditation	62.72	55.903	628.0	0.995	5674.449	-293.522	0.0	-0.484	-0.0	8.5	4.749	26.779	-0.5	1.846	1.317
+sub-001	thinking	59.313	54.903	602.0	1.005	8303.483	-388.381	0.87	-0.484	-0.0	13.5	3.649	117.533	-0.5	2.036	3.847
+sub-002	meditation	64.004	19.373	627.0	0.97	8662.989	-171.477	0.512	-0.484	-0.0	10.0	7.164	89.735	-0.5	2.305	1.934
+sub-002	thinking	69.195	15.805	704.0	0.985	9831.924	-60.797	2.346	-0.484	-0.0	9.0	7.002	60.157	-0.5	2.354	1.369
+sub-033	meditation	56.061		680.5	1.19											
+sub-033	thinking	62.72	69.228	655.0	1.03											

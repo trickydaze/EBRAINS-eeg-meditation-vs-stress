@@ -1,0 +1,109 @@
+{
+  "subject": "sub-033",
+  "variant": "csd",
+  "mne_version": "1.6.1",
+  "reference": "average",
+  "bad_channels": [
+    "Fp1",
+    "POz"
+  ],
+  "ica_train": {
+    "n_epochs": 589,
+    "dropped": 9,
+    "n_iter": 500
+  },
+  "ica_excluded": [
+    2,
+    5,
+    7,
+    8,
+    10,
+    11,
+    14,
+    15,
+    17,
+    20,
+    24,
+    29
+  ],
+  "ica_labels": {
+    "6": [
+      "eog(HEOG)"
+    ],
+    "3": [
+      "eog(Fp)"
+    ],
+    "2": [
+      "muscle"
+    ],
+    "5": [
+      "muscle"
+    ],
+    "7": [
+      "muscle"
+    ],
+    "8": [
+      "muscle"
+    ],
+    "10": [
+      "muscle"
+    ],
+    "11": [
+      "muscle"
+    ],
+    "13": [
+      "muscle"
+    ],
+    "14": [
+      "muscle"
+    ],
+    "15": [
+      "muscle"
+    ],
+    "16": [
+      "muscle"
+    ],
+    "17": [
+      "muscle"
+    ],
+    "19": [
+      "muscle"
+    ],
+    "20": [
+      "muscle"
+    ],
+    "24": [
+      "muscle"
+    ],
+    "26": [
+      "muscle"
+    ],
+    "27": [
+      "muscle"
+    ],
+    "29": [
+      "muscle"
+    ]
+  },
+  "ptp_threshold_uV": 127.8,
+  "mastoid_sd_uV": {},
+  "block_order": [
+    "think1",
+    "think2",
+    "med1breath",
+    "med2"
+  ],
+  "derived_from": "nauman",
+  "transform": "CSD (spherical spline, MNE defaults)",
+  "epochs_per_condition": {
+    "breath": 266,
+    "think1": 272,
+    "think2": 263,
+    "tradition": 271
+  },
+  "epochs_per_state": {
+    "meditation": 537,
+    "thinking": 535
+  },
+  "n_epochs_total": 1072
+}

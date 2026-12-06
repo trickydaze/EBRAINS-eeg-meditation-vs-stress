@@ -1,0 +1,86 @@
+{
+  "subject": "sub-001",
+  "variant": "mastoid",
+  "mne_version": "1.6.1",
+  "reference": "mastoids",
+  "bad_channels": [
+    "Fp1"
+  ],
+  "ica_train": {
+    "n_epochs": 579,
+    "dropped": 5,
+    "n_iter": 500
+  },
+  "ica_excluded": [
+    1,
+    7,
+    10,
+    16,
+    20,
+    21,
+    23
+  ],
+  "ica_labels": {
+    "10": [
+      "eog(HEOG)"
+    ],
+    "7": [
+      "eog(Fp)"
+    ],
+    "1": [
+      "muscle"
+    ],
+    "16": [
+      "muscle"
+    ],
+    "20": [
+      "muscle"
+    ],
+    "21": [
+      "muscle"
+    ],
+    "23": [
+      "muscle"
+    ]
+  },
+  "ptp_threshold_uV": 126.4,
+  "mastoid_sd_uV": {
+    "med1breath": {
+      "EXG5": 8.74,
+      "EXG6": 6.26,
+      "corr_EXG5_EXG6": 0.357
+    },
+    "med2": {
+      "EXG5": 8.22,
+      "EXG6": 6.02,
+      "corr_EXG5_EXG6": 0.316
+    },
+    "think1": {
+      "EXG5": 8.69,
+      "EXG6": 7.37,
+      "corr_EXG5_EXG6": 0.357
+    },
+    "think2": {
+      "EXG5": 8.62,
+      "EXG6": 6.59,
+      "corr_EXG5_EXG6": 0.361
+    }
+  },
+  "block_order": [
+    "med1breath",
+    "med2",
+    "think1",
+    "think2"
+  ],
+  "epochs_per_condition": {
+    "breath": 281,
+    "think1": 274,
+    "think2": 271,
+    "tradition": 282
+  },
+  "epochs_per_state": {
+    "meditation": 563,
+    "thinking": 545
+  },
+  "n_epochs_total": 1108
+}

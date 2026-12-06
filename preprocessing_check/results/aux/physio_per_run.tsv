@@ -1,0 +1,13 @@
+subject	task	state	ecg_hr_bpm	ecg_rmssd_ms	ecg_beats_detected	ecg_detect_ratio	GSR1_mean_nS	GSR1_slope_nS_per_min	GSR1_scr_per_min	GSR2_mean_nS	GSR2_slope_nS_per_min	resp_rate_bpm	resp_power_ratio	plet_sd_uV	temp_C	Erg1_sd	Erg2_sd	block_order
+sub-001	med1breath	meditation	64.0	56.332	638	0.99	6899.631	-489.8	0.0	-0.484	-0.0	7.0	6.722	33.27	-0.5	1.972	1.317	1
+sub-001	med2	meditation	61.44	55.475	618	1.0	4449.266	-97.245	0.0	-0.484	0.0	10.0	2.776	20.288	-0.5	1.72	1.318	2
+sub-001	think1	thinking	60.0	43.995	607	1.0	9210.561	-410.215	1.024	-0.484	-0.0	11.0	3.74	177.776	-0.5	1.989	6.248	3
+sub-001	think2	thinking	58.626	65.812	597	1.01	7396.404	-366.547	0.716	-0.484	0.0	16.0	3.557	57.291	-0.5	2.083	1.445	4
+sub-002	med1breath	meditation	64.538	13.471	625	0.96	9364.964	-259.739	0.512	-0.484	-0.0	11.0	6.888	130.667	-0.5	2.72	2.499	3
+sub-002	med2	meditation	63.471	25.275	629	0.98	7961.014	-83.215	0.513	-0.484	-0.0	9.0	7.44	48.804	-0.5	1.89	1.369	4
+sub-002	think1	thinking	68.571	21.279	711	0.98	9863.761	-66.94	0.392	-0.484	0.0	9.0	5.419	78.483	-0.5	2.732	1.417	1
+sub-002	think2	thinking	69.818	10.332	697	0.99	9800.087	-54.655	4.3	-0.484	-0.0	9.0	8.585	41.83	-0.5	1.976	1.321	2
+sub-033	med1breath	meditation	55.652		702	1.25												3
+sub-033	med2	meditation	56.471		659	1.13												4
+sub-033	think1	thinking	64.0	72.364	660	1.02												1
+sub-033	think2	thinking	61.44	66.091	650	1.04												2

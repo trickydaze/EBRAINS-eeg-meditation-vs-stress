@@ -1,0 +1,5 @@
+block_order	task	state	condition	duration_s	n_triggers	edge_marker_s	muscle_s	muscle_pct	epochs_possible	epochs_after_annot	epochs_ptp_rejected	epochs_final	pct_kept	alpha_peak_hz	line50_pre_db
+1	think1	thinking	think1	606.0	0	10.0	11.8	1.95	303	273	1	272	89.8	10.75	-23.00436531097359
+2	think2	thinking	think2	613.0	0	10.0	11.9	1.94	306	266	3	263	85.9	11.25	-23.279993281011656
+3	med1breath	meditation	breath	605.0	0	10.0	15.9	2.63	302	268	2	266	88.1	10.5	-22.35640019441139
+4	med2	meditation	tradition	617.0	0	10.0	22.5	3.65	308	276	3	273	88.6	11.0	-21.513911474498826

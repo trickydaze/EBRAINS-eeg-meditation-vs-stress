@@ -1,0 +1,77 @@
+{
+  "subject": "sub-002",
+  "variant": "nauman",
+  "mne_version": "1.6.1",
+  "reference": "average",
+  "bad_channels": [
+    "Fp1"
+  ],
+  "ica_train": {
+    "n_epochs": 589,
+    "dropped": 2,
+    "n_iter": 500
+  },
+  "ica_excluded": [
+    3,
+    5,
+    8,
+    13,
+    14,
+    20,
+    21,
+    23,
+    28,
+    29
+  ],
+  "ica_labels": {
+    "3": [
+      "eog(HEOG)"
+    ],
+    "5": [
+      "eog(Fp)"
+    ],
+    "8": [
+      "muscle"
+    ],
+    "13": [
+      "muscle"
+    ],
+    "14": [
+      "muscle"
+    ],
+    "20": [
+      "muscle"
+    ],
+    "21": [
+      "muscle"
+    ],
+    "23": [
+      "muscle"
+    ],
+    "28": [
+      "muscle"
+    ],
+    "29": [
+      "muscle"
+    ]
+  },
+  "ptp_threshold_uV": 150.0,
+  "mastoid_sd_uV": {},
+  "block_order": [
+    "think1",
+    "think2",
+    "med1breath",
+    "med2"
+  ],
+  "epochs_per_condition": {
+    "breath": 245,
+    "think1": 290,
+    "think2": 273,
+    "tradition": 268
+  },
+  "epochs_per_state": {
+    "meditation": 513,
+    "thinking": 563
+  },
+  "n_epochs_total": 1076
+}
