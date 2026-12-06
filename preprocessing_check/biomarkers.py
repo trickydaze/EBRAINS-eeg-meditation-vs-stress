@@ -28,17 +28,18 @@ COLORS = {"nauman": "tab:blue", "mastoid": "tab:green", "ocular_only": "tab:red"
 
 def epoch_psd(cfg, ep):
     p = cfg["psd"]
-    sp = ep.compute_psd(method="welch", fmin=p["fmin"], fmax=p["fmax"], n_fft=p["n_fft"], n_per_seg=p["n_fft"], picks="eeg")
-    return sp.get_data(), sp.freqs  # (n_epochs, n_ch, n_freqs)
+    kind = "csd" if "csd" in ep.get_channel_types() else "eeg"  # CSD-transformed channels have type "csd"
+    sp = ep.compute_psd(method="welch", fmin=p["fmin"], fmax=p["fmax"], n_fft=p["n_fft"], n_per_seg=p["n_fft"], picks=kind)
+    return sp.get_data(), sp.freqs, list(sp.ch_names)  # (n_epochs, n_ch, n_freqs)
 
 
-def band_table(cfg, ep, psd, freqs):
+def band_table(cfg, ep, psd, freqs, chs):
     tot = psd[:, :, (freqs >= cfg["psd"]["fmin"]) & (freqs <= cfg["psd"]["fmax"])].sum(-1)
     md = ep.metadata.reset_index(drop=True)
     out = md[["subject", "task", "state", "condition", "block_order"]].copy()
     for name, b in cfg["biomarkers"].items():
         lo, hi = b["band"]
-        idx = slice(None) if b["channels"] == "all" else [ep.ch_names.index(c) for c in b["channels"]]
+        idx = slice(None) if b["channels"] == "all" else [chs.index(c) for c in b["channels"]]
         fm = (freqs >= lo) & (freqs < hi)
         bp = psd[:, idx, :][:, :, fm].mean(-1)  # mean PSD in band, per channel
         rel = psd[:, idx, :][:, :, fm].sum(-1) / tot[:, idx]
@@ -61,13 +62,14 @@ def main():
                 print("missing", f)
                 continue
             ep = mne.read_epochs(f, preload=True)
-            psd, freqs = epoch_psd(cfg, ep)
-            t = band_table(cfg, ep, psd, freqs)
+            psd, freqs, chs = epoch_psd(cfg, ep)
+            t = band_table(cfg, ep, psd, freqs, chs)
             t.insert(0, "variant", v)
             rows.append(t)
             for cond, n in ep.metadata.groupby(["state", "condition"]).size().items():
                 counts.append(dict(variant=v, subject=sub, state=cond[0], condition=cond[1], epochs=int(n)))
-            psd_store[(v, sub)] = (psd, freqs, ep.metadata.state.values, ep.ch_names, ep.info)
+            info = ep.copy().pick(chs).info
+            psd_store[(v, sub)] = (psd, freqs, ep.metadata.state.values, chs, info)
             print(v, sub, len(ep))
     T = pd.concat(rows, ignore_index=True)
     res = cfg["results_root"]
