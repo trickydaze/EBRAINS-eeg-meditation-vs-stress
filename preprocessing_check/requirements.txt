@@ -1,0 +1,13 @@
+# Tested with Python 3.11.15 on macOS (arm64), 6 Dec 2026.
+# MNE is pinned to the version used for Pre-processing/sub-001_preprocessing.ipynb, so that the
+# `nauman` pipeline reproduces it exactly; numpy < 2 is required by MNE 1.6.1.
+mne==1.6.1
+mne-bids==0.15.0
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+matplotlib==3.9.4
+scikit-learn==1.9.1
+pyyaml==6.0.4
+openneuro-py==2026.9.1   # only to download data; files can also be fetched from the public S3 bucket
+neo==0.14.6              # evaluated for I/O, see README (no BDF reader)

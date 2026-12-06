@@ -1,0 +1,87 @@
+# Configuration of the independent preprocessing check (ds003969, meditation vs thinking).
+# All values in `params` are copied verbatim from Pre-processing/sub-001_preprocessing.ipynb (cell 1, Nauman),
+# so that the `nauman` variant reproduces that pipeline exactly.
+
+# Path to the BIDS root of ds003969 v1.0.0. Relative paths are resolved from this file's folder.
+# The environment variable DS003969_ROOT, if set, overrides it.
+bids_root: ../../data/ds003969
+
+# Where derivatives (cleaned .fif files, large) are written. Relative to bids_root. Never committed.
+derivatives_subdir: derivatives/preproc_check
+
+subjects: ["001", "002", "033"]
+
+# task label -> [state, sub-condition]  (same mapping as the original notebook)
+runs:
+  med1breath: [meditation, breath]
+  med2: [meditation, tradition]
+  think1: [thinking, think1]
+  think2: [thinking, think2]
+
+event_id:
+  meditation/breath: 1
+  meditation/tradition: 2
+  thinking/think1: 3
+  thinking/think2: 4
+
+# Non-scalp channels dropped at load time (original notebook). EXG1/EXG2 are kept to build the bipolar HEOG.
+drop_channels: [EXG3, EXG4, EXG5, EXG6, EXG7, EXG8, GSR1, GSR2, Erg1, Erg2, Resp, Plet, Temp]
+heog_pair: [EXG1, EXG2]
+mastoid_channels: [EXG5, EXG6]   # see notes/02: EXG6 = right mastoid per participants.tsv (sub-031); EXG5 checked by correlation
+montage: biosemi64
+
+params:
+  sfreq_mid: 512.0
+  sfreq: 256.0
+  l_freq: 0.5
+  h_freq: 100.0
+  notch: [50.0, 100.0, 150.0, 200.0]
+  ica_l_freq: 1.0
+  edge_s: 5.0
+  marker_pad_s: 2.0
+  muscle_z: 5.0
+  muscle_band: [110.0, 140.0]
+  badch_z: 3.5
+  badch_min_corr: 0.4
+  flat_uV: 0.5
+  max_bad_frac: 0.10
+  ica_n: 30
+  ica_method: infomax
+  ica_seed: 97
+  ica_train_ptp_uV: 500.0
+  eog_z: 3.0
+  eog_lf_ratio: 1.0
+  muscle_ica_thr: 0.5
+  ica_max_exclude: 12
+  epoch_len: 2.0
+  ptp_min_uV: 75.0
+  ptp_max_uV: 150.0
+  ptp_mad_k: 4.0
+  flat_epoch_uV: 1.0
+
+# Pipelines that are run end to end (each with its own bad-channel step, ICA fit and epoch rejection).
+pipelines:
+  nauman:            # exact reproduction of the original notebook
+    reference: average
+  mastoid:           # same steps, linked-mastoid reference applied before ICA instead of the common average
+    reference: mastoids
+
+# Variants derived from an end-to-end pipeline without refitting ICA.
+derived:
+  ocular_only:       # same ICA as `nauman`, but only ocular components removed (muscle ICs kept); own epoch rejection
+    base: nauman
+    exclude_labels: [eog]
+  csd:               # `nauman` final epochs transformed to current source density (surface Laplacian), reference-free
+    base: nauman
+    csd: true
+
+# Biomarkers (literature review of July 2026, see CLAUDE.md)
+biomarkers:
+  fm_theta:   {band: [4.0, 8.0],   channels: [Fz, AFz, Cz]}
+  alpha_po:   {band: [8.0, 13.0],  channels: [O1, O2, Oz, POz, PO3, PO4, Pz]}   # same posterior set as the original QC
+  high_beta:  {band: [20.0, 30.0], channels: all}
+  beta:       {band: [13.0, 30.0], channels: all}
+psd:
+  fmin: 1.0
+  fmax: 45.0
+  n_fft: 512        # = one 2-s epoch at 256 Hz -> 0.5 Hz resolution
